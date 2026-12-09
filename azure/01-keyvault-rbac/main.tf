@@ -1,4 +1,4 @@
-﻿terraform {
+terraform {
 required_version = ">= 1.5.0"
 required_providers {
 azurerm = {
@@ -55,7 +55,12 @@ tenant_id                  = data.azurerm_client_config.current.tenant_id
 sku_name                   = "standard"
 rbac_authorization_enabled = true
 soft_delete_retention_days = 7
-purge_protection_enabled   = false
+purge_protection_enabled   = true
+network_acls {
+  default_action = "Deny"
+  bypass         = "AzureServices"
+  ip_rules       = []
+}
 
 tags = azurerm_resource_group.sc500_lab.tags
 }
